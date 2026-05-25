@@ -1,0 +1,96 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --scrollbar-width: 6px;
+  --scrollbar-color: #2e2e2e;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-color) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: var(--scrollbar-width);
+  height: var(--scrollbar-width);
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-color);
+  border-radius: 3px;
+}
+
+html, body {
+  height: 100%;
+  background-color: #0d0d0d;
+  color: #e5e5e5;
+}
+
+@layer components {
+  .prose-studio {
+    @apply text-[15px] leading-relaxed text-gray-200;
+  }
+
+  .prose-studio h1,
+  .prose-studio h2,
+  .prose-studio h3 {
+    @apply font-semibold text-white mt-5 mb-2;
+  }
+
+  .prose-studio h1 { @apply text-xl; }
+  .prose-studio h2 { @apply text-lg; }
+  .prose-studio h3 { @apply text-base; }
+
+  .prose-studio p { @apply mb-3; }
+  .prose-studio ul { @apply list-disc pl-5 mb-3 space-y-1; }
+  .prose-studio ol { @apply list-decimal pl-5 mb-3 space-y-1; }
+
+  .prose-studio code {
+    @apply bg-surface-3 text-accent-light text-[13px] px-1.5 py-0.5 rounded font-mono;
+  }
+
+  .prose-studio pre {
+    @apply bg-surface-2 border border-border rounded-lg p-4 mb-4 overflow-x-auto;
+  }
+
+  .prose-studio pre code {
+    @apply bg-transparent text-gray-200 p-0;
+  }
+
+  .prose-studio blockquote {
+    @apply border-l-2 border-accent pl-4 italic text-gray-400 my-3;
+  }
+
+  .prose-studio a {
+    @apply text-accent-light underline underline-offset-2 hover:text-white transition-colors;
+  }
+
+  .prose-studio table {
+    @apply w-full border-collapse text-sm mb-4;
+  }
+
+  .prose-studio th {
+    @apply border border-border bg-surface-3 px-3 py-2 text-left font-medium;
+  }
+
+  .prose-studio td {
+    @apply border border-border px-3 py-2;
+  }
+
+  .prose-studio hr {
+    @apply border-border my-4;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+}
